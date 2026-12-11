@@ -294,9 +294,6 @@
         <a class="btn btn-outline" href="https://facebook.com" target="_blank" rel="noopener">
           Suivre WiZ Music Sync sur Facebook
         </a>
-        <a class="btn btn-outline" href="https://github.com" target="_blank" rel="noopener">
-          Dépôt GitHub officiel
-        </a>
       </div>
     </div>
   </div>
@@ -316,14 +313,13 @@
 </footer>
 
 <script>
-  const fb = ["https:", "", "https://facebook.com", "people", "WiZ-Music-Sync", "61597194924860", ""].join("/");
-  const gh = ["https:", "", "github.com", "nicolasodiet-admin", "WizMusicSync"].join("/");
-  const mail = "mailto:" + ["nicolas.odiet", "hotmail.com"].join("@");
+  const fb = "https://www." + "facebook" + ".com/people/WiZ-Music-Sync/61597194924860/";
+  const ghRel = "https://" + "github" + ".com/nicolasodiet-admin/WizMusicSync/releases";
+  const mail = "mailto:" + "nicolas.odiet" + "@" + "hotmail.com";
   document.querySelectorAll("a[href]").forEach(a => {
     const h = a.getAttribute("href") || "";
     if (h.indexOf("facebook") !== -1) a.href = fb;
-    else if (h.indexOf("releases") !== -1) a.href = gh + "/releases";
-    else if (h.indexOf("github") !== -1) a.href = gh;
+    else if (h.indexOf("releases") !== -1) a.href = ghRel;
     else if (h.indexOf("hotmail") !== -1) a.href = mail;
   });
 </script>
