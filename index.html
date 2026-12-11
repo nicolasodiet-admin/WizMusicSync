@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WizMusicSync — Console Lumière &amp; Synchronisation Audio</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #151b23;
+      --panel-2: #1b232e;
+      --border: #2c3645;
+      --text: #edf2f7;
+      --muted: #93a4b8;
+      --blue: #16a6ff;
+      --green: #19d37e;
+      --amber: #ffad21;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #16202e 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(13, 17, 23, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { font-size: 1.35rem; font-weight: 800; color: var(--blue); }
+    .brand span { color: var(--text); font-weight: 600; font-size: 0.85rem; margin-left: 8px; opacity: 0.8; }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 0.95rem; font-weight: 600; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(22, 166, 255, 0.14); border: 1px solid rgba(22, 166, 255, 0.35);
+      color: var(--blue); font-size: 0.82rem; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.18; font-weight: 800; margin-bottom: 18px; }
+    .hero p { max-width: 760px; margin: 0 auto 30px; color: var(--muted); font-size: 1.1rem; }
+    .cta-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 24px; border-radius: 8px; font-weight: 700; font-size: 0.96rem;
+      border: 1px solid transparent;
+    }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .btn-primary { background: var(--blue); color: #071019; }
+    .btn-green { background: var(--green); color: #06140d; }
+    .btn-outline { background: var(--panel); border-color: var(--border); color: var(--text); }
+    .block { padding: 56px 0; border-top: 1px solid rgba(44, 54, 69, 0.55); }
+    h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 10px; text-align: center; }
+    .subtitle { text-align: center; color: var(--muted); max-width: 720px; margin: 0 auto 38px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      background: linear-gradient(180deg, var(--panel-2) 0%, var(--panel) 100%);
+      border: 1px solid var(--border); border-radius: 12px; padding: 24px;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; color: var(--text); }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .tag { display: inline-block; font-size: 0.75rem; font-weight: 800; color: var(--blue); margin-bottom: 8px; }
+    .price-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border-color: var(--blue); }
+    .price-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
+    .price-amount { font-size: 1.85rem; font-weight: 800; color: var(--green); margin: 10px 0 4px; }
+    .price-alt { font-size: 0.92rem; color: var(--amber); font-weight: 700; margin-bottom: 16px; }
+    .feature-list { list-style: none; margin: 16px 0 24px; display: flex; flex-direction: column; gap: 10px; font-size: 0.93rem; }
+    .feature-list li.no { color: var(--muted); opacity: 0.72; }
+    .steps { display: grid; gap: 14px; max-width: 840px; margin: 0 auto; }
+    .step-item { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; }
+    .faq { max-width: 840px; margin: 0 auto; display: grid; gap: 14px; }
+    .faq-item { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; }
+    .faq-item h4 { color: var(--blue); margin-bottom: 6px; font-size: 1.02rem; }
+    .faq-item p { color: var(--muted); font-size: 0.94rem; }
+    footer { padding: 40px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.9rem; }
+    .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 14px; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">WizMusicSync <span>CONSOLE LUMIÈRE • WINDOWS</span></div>
+    <nav class="nav-links">
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#editions">Éditions &amp; Tarifs</a>
+      <a href="#demarrage">Mode d'emploi</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact &amp; Licence</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="container">
+      <span class="badge">PILOTAGE LOCAL WIFI UDP • ZÉRO LATENCE • WINDOWS 10 / 11</span>
+      <h1>Transformez votre éclairage WiZ en véritable console lumière musicale</h1>
+      <p>
+        WizMusicSync analyse le son de votre ordinateur ou de votre entrée ligne (Line-In) en temps réel
+        et pilote vos ampoules, rubans LED, bandes Flex et barres linéaires WiZ sur votre réseau local —
+        avec plan 2D métrique, 32 moteurs lumineux, macros multizones, effets, scènes et shows automatisés.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://github.com" target="_blank" rel="noopener">
+          Télécharger WizMusicSync (Windows .ZIP)
+        </a>
+        <a class="btn btn-green" href="#editions">Voir les éditions &amp; tarifs (CHF)</a>
+        <a class="btn btn-outline" href="https://facebook.com" target="_blank" rel="noopener">
+          Page Facebook officielle
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="fonctionnalites" class="block">
+    <div class="container">
+      <h2>8 onglets conçus comme une régie professionnelle</h2>
+      <p class="subtitle">Tout est pilotable en direct, sans serveur cloud ni latence internet.</p>
+      <div class="grid-4">
+        <div class="card">
+          <span class="tag">01 • PRESETS</span>
+          <h3>32 moteurs lumineux + Random</h3>
+          <p>Analyse spectrale basses / médiums / aigus, mode Ambiance autonome (0,25 à 2,00 Hz), Master Dimmer, Propagation spatiale (0 à 1,50 s) et analyseur graphique temps réel.</p>
+        </div>
+        <div class="card">
+          <span class="tag">02 • LAMPES</span>
+          <h3>Détection &amp; routage mixte</h3>
+          <p>Détection automatique sur le réseau local, sélection par pièce ou individuelle, et assignation simultanée vers Preset, Couleur fixe, Macro, Effet ou Inactive.</p>
+        </div>
+        <div class="card">
+          <span class="tag">03 • COULEURS</span>
+          <h3>Roue chromatique &amp; HSV/RGB</h3>
+          <p>Roue chromatique haute précision, curseurs Teinte / Saturation / Luminosité, valeurs RGB directes (0–255), blancs calibrés et intensité dédiée.</p>
+        </div>
+        <div class="card">
+          <span class="tag">04 • MACROS</span>
+          <h3>Multizones illimitées</h3>
+          <p>Créez autant de zones que nécessaire (même plusieurs zones dans une grande pièce) avec un Preset indépendant par zone et verrouillage anti-doublon.</p>
+        </div>
+        <div class="card">
+          <span class="tag">05 • EFFETS</span>
+          <h3>Matrice d'effets en boucle</h3>
+          <p>Créez vos propres séquences lumineuses étape par étape avec durée, fondu réglable, synchronisation musicale et grille extensible.</p>
+        </div>
+        <div class="card">
+          <span class="tag">06 • SCÈNES</span>
+          <h3>Instantanés complets</h3>
+          <p>Mémorisez d'un clic l'état complet de la régie (Presets, Macros, Couleurs, Inactives, Dimmer, Sync) et rappelez-le instantanément.</p>
+        </div>
+        <div class="card">
+          <span class="tag">07 • SHOW</span>
+          <h3>Playlists &amp; transitions</h3>
+          <p>Enchaînez vos scènes avec minutage précis, étapes libres, transitions fondues (0 à 60 s), boucles de scènes, pause (Espace) et navigation clavier (← / →).</p>
+        </div>
+        <div class="card">
+          <span class="tag">08 • PLAN 2D</span>
+          <h3>Plan métrique &amp; rendu live</h3>
+          <p>Visualisez vos pièces, murs, portes, fenêtres, sources audio et luminaires (ampoules, bandes LED, Flex, barres linéaires) illuminés en direct à l'échelle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="editions" class="block">
+    <div class="container">
+      <h2>Éditions &amp; Tarifs (CHF)</h2>
+      <p class="subtitle">
+        Chaque licence est personnelle, liée à <strong>1 ordinateur unique</strong> et activée hors ligne par clé cryptographique signée.
+      </p>
+      <div class="grid-3">
+        <div class="card price-card">
+          <div>
+            <div class="price-title" style="color:var(--blue);">FREE — Découverte</div>
+            <div class="price-amount">Gratuit</div>
+            <div class="price-alt">Accès libre sans limite de temps</div>
+            <ul class="feature-list">
+              <li>✅ Détection complète des lampes WiZ</li>
+              <li>✅ 32 Presets musicaux &amp; mode Ambiance</li>
+              <li>✅ Dimmer, Propagation, Flash &amp; Blackout</li>
+              <li>✅ Test en direct Plan 2D, Couleurs, Macros &amp; Effets</li>
+              <li class="no">❌ Aucune sauvegarde (remise à zéro à la fermeture)</li>
+              <li class="no">❌ Onglets Scènes &amp; Show désactivés</li>
+            </ul>
+          </div>
+          <a class="btn btn-outline" href="https://github.com" target="_blank" rel="noopener">
+            Télécharger la version FREE
+          </a>
+        </div>
+
+        <div class="card price-card featured">
+          <div>
+            <div class="price-title" style="color:var(--green);">HOME — Résidentiel</div>
+            <div class="price-amount">30.– CHF <span style="font-size:0.95rem;color:var(--muted);">/ 1 an</span></div>
+            <div class="price-alt">Ou formule découverte 3 mois : 7,90 CHF</div>
+            <ul class="feature-list">
+              <li>✅ Toutes les fonctions de la version FREE</li>
+              <li>✅ Sauvegarde du Plan 2D métrique &amp; disposition des lampes</li>
+              <li>✅ Sauvegarde des réglages &amp; couleurs fixes</li>
+              <li>✅ Création &amp; sauvegarde des Macros multizones</li>
+              <li>✅ Création &amp; sauvegarde des Effets en boucle</li>
+              <li>✅ Valable sur 1 ordinateur Windows</li>
+              <li class="no">❌ Onglets Scènes &amp; Show réservés à l'édition PRO</li>
+            </ul>
+          </div>
+          <a class="btn btn-green" href="mailto:nicolas.odiet@https://hotmail.com">
+            Commander une licence HOME
+          </a>
+        </div>
+
+        <div class="card price-card">
+          <div>
+            <div class="price-title" style="color:var(--amber);">PRO — Régie &amp; Événementiel</div>
+            <div class="price-amount">100.– CHF <span style="font-size:0.95rem;color:var(--muted);">/ 1 an</span></div>
+            <div class="price-alt">Ou formule découverte 3 mois : 29,90 CHF</div>
+            <ul class="feature-list">
+              <li>✅ Toutes les fonctions de l'édition HOME</li>
+              <li>✅ Onglet SCÈNES complet (création, rappel, sauvegarde)</li>
+              <li>✅ Onglet SHOW complet (playlists, transitions, boucles, live)</li>
+              <li>✅ Plan 2D multi-étages, sources audio &amp; propagation spatiale</li>
+              <li>✅ Idéal pour soirées, bars, studios &amp; installations avancées</li>
+              <li>✅ Valable sur 1 ordinateur Windows</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="mailto:nicolas.odiet@https://hotmail.com">
+            Commander une licence PRO
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="demarrage" class="block">
+    <div class="container">
+      <h2>Mode d'emploi rapide</h2>
+      <p class="subtitle">Prêt à fonctionner en moins de 3 minutes sur Windows 10 ou Windows 11.</p>
+      <div class="steps">
+        <div class="step-item">
+          <strong>1. Préparez vos luminaires WiZ :</strong> connectez vos ampoules, rubans LED, bandes Flex ou barres linéaires au même réseau Wi-Fi local que votre PC via l'application mobile WiZ officielle.
+        </div>
+        <div class="step-item">
+          <strong>2. Extrayez l'archive ZIP et lancez <code>WizMusicSync.exe</code> :</strong> autorisez l'accès au réseau privé dans le pare-feu Windows si demandé. Vos lampes sont détectées automatiquement sur le port UDP <code>38899</code>.
+        </div>
+        <div class="step-item">
+          <strong>3. Lancez la musique et choisissez un Preset :</strong> dans l'onglet <strong>PRESETS</strong>, activez les pièces souhaitées, choisissez un mode (1 à 32) et appuyez sur <strong>▶ GO</strong>. Utilisez <strong>⚡ FLASH</strong> pour les impacts stroboscopiques et <strong>■ BLACKOUT</strong> pour l'extinction générale.
+        </div>
+        <div class="step-item">
+          <strong>4. Activez votre édition HOME ou PRO :</strong> cliquez sur le bouton <strong>LICENCE</strong> dans la barre supérieure pour copier votre <em>Code Appareil</em>, envoyez-le par email avec la formule choisie, puis collez la clé reçue.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="faq" class="block">
+    <div class="container">
+      <h2>Questions fréquentes (FAQ)</h2>
+      <p class="subtitle">Tout ce qu'il faut savoir avant de démarrer.</p>
+      <div class="faq">
+        <div class="faq-item">
+          <h4>Faut-il une connexion internet pour utiliser WizMusicSync ?</h4>
+          <p>Non. Le pilotage des lampes WiZ, l'analyse audio et la vérification de votre licence fonctionnent à 100 % en local, sans serveur cloud ni latence internet.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Puis-je utiliser une licence HOME ou PRO sur plusieurs ordinateurs ?</h4>
+          <p>Non. Chaque clé de licence est liée cryptographiquement à un ordinateur Windows unique afin de garantir la sécurité du logiciel.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Que se passe-t-il en version FREE lorsque je ferme le logiciel ?</h4>
+          <p>La version FREE permet de tester librement toutes les fonctions de base ainsi que l'éditeur de plan, les couleurs, les macros et les effets en direct, mais aucune donnée n'est sauvegardée et le logiciel est réinitialisé à la fermeture.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Quelles sources audio sont compatibles ?</h4>
+          <p>WizMusicSync capture automatiquement le son diffusé par Windows (WASAPI Loopback : Spotify, YouTube, VLC, logiciel DJ…) ainsi que toute entrée micro ou Line-In sélectionnée dans le menu <strong>ENTRÉE AUDIO / LINE-IN</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="contact" class="block" style="text-align:center;">
+    <div class="container">
+      <h2>Contact, support &amp; commande de licence</h2>
+      <p class="subtitle">
+        Pour obtenir votre clé <strong>HOME</strong> ou <strong>PRO</strong> (3 mois ou 1 an), envoyez votre <strong>Code Appareil</strong> affiché dans le logiciel :
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="mailto:nicolas.odiet@hotmail.com">
+          nicolas.odiet@hotmail.com
+        </a>
+        <a class="btn btn-outline" href="https://facebook.com" target="_blank" rel="noopener">
+          Suivre WiZ Music Sync sur Facebook
+        </a>
+        <a class="btn btn-outline" href="https://github.com" target="_blank" rel="noopener">
+          Dépôt GitHub officiel
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-links">
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#editions">Éditions &amp; Tarifs</a>
+      <a href="#demarrage">Mode d'emploi</a>
+      <a href="mailto:nicolas.odiet@hotmail.com">nicolas.odiet@hotmail.com</a>
+      <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <p>© 2026 WizMusicSync — Tous droits réservés. Conçu en Suisse.</p>
+  </div>
+</footer>
+
+</body>
+</html>
